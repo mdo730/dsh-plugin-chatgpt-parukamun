@@ -31,8 +31,8 @@ export function privacyFindings(text) {
 }
 
 export function validateManifest(manifest, tag) {
-  if (manifest.name !== 'dsh-plugin-chatgpt-siwc' || manifest.private) {
-    throw new Error('Expected a public dsh-plugin-chatgpt-siwc package')
+  if (manifest.name !== 'dsh-plugin-chatgpt-parukamun' || manifest.private) {
+    throw new Error('Expected a public dsh-plugin-chatgpt-parukamun package')
   }
   if (!/^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/.test(manifest.version)) {
     throw new Error('Release version must be a stable X.Y.Z version')

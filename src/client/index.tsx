@@ -18,7 +18,7 @@ export async function apply(ctx: Context): Promise<void> {
     const controller = new SiwcController((ctx.remote as unknown as { chatgptSiwc: RemoteFace }).chatgptSiwc)
     ctx.effect(() => () => controller.dispose())
     ctx.slots.inject('plugins.bundle.config', () => ctx.slots.register({
-      name: 'plugins.bundle.config', key: 'dsh-plugin-chatgpt-siwc',
+      name: 'plugins.bundle.config', key: 'dsh-plugin-chatgpt-parukamun',
     }, () => <Settings controller={controller} />))
     // Cordis strips shadow context on nested service access inside ModelDirectoryResolver.directoryFor,
     // so callers must also inject remote.session.

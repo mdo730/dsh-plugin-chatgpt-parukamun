@@ -73,7 +73,7 @@ test('built client mounts the real remote namespace before registering its login
     const mounted = ctx.plugin(plugin)
     await mounted
     const settings = entries.get('plugins.bundle.config')
-    assert.equal(settings?.options.key, 'dsh-plugin-chatgpt-siwc')
+    assert.equal(settings?.options.key, 'dsh-plugin-chatgpt-parukamun')
     assert.deepEqual([...entries.keys()], ['plugins.bundle.config', 'conversation.input.right'])
     const quotaSlot = entries.get('conversation.input.right')
     assert.equal(quotaSlot?.options.id, 'chatgpt-siwc-quota')

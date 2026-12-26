@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { inspectFiles, privacyFindings, validateManifest, validatePackagePaths } from '../scripts/check-package.mjs'
 
 const manifest = {
-  name: 'dsh-plugin-chatgpt-siwc', version: '1.2.3',
+  name: 'dsh-plugin-chatgpt-parukamun', version: '1.2.3',
   files: ['lib', 'cordis.patch.yml', 'README.md', 'PRIVACY.md', 'RELEASING.md', 'LICENSE'],
   publishConfig: { registry: 'https://registry.npmjs.org/', access: 'public', tag: 'latest' },
   scripts: { prepack: 'npm run build' },

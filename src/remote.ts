@@ -4,7 +4,7 @@ import type { InvocationDescriptor, TypertCodec, TypertRemoteContribution } from
 import type { TypertContribution } from '@deepseek-ai/dsh-typert-registry'
 import type { SiwcRemote, SiwcStatus } from './api/types.js'
 
-export const REMOTE_PACKAGE = 'dsh-plugin-chatgpt-siwc'
+export const REMOTE_PACKAGE = 'dsh-plugin-chatgpt-parukamun'
 export const REMOTE_NAMESPACE = 'chatgptSiwc'
 
 const count = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER)

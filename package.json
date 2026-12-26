@@ -1,6 +1,7 @@
 {
-  "name": "dsh-plugin-chatgpt-siwc",
+  "name": "dsh-plugin-chatgpt-parukamun",
   "version": "0.9.11",
+  "author": "parukamun",
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",
@@ -113,11 +114,11 @@
   "description": "ChatGPT plan connection for DeepSeek Harness through official Sign in with ChatGPT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Fanch-hui/dsh-plugin-chatgpt-siwc.git"
+    "url": "git+https://github.com/mdo730/dsh-plugin-chatgpt-parukamun.git"
   },
-  "homepage": "https://github.com/Fanch-hui/dsh-plugin-chatgpt-siwc#readme",
+  "homepage": "https://github.com/mdo730/dsh-plugin-chatgpt-parukamun#readme",
   "bugs": {
-    "url": "https://github.com/Fanch-hui/dsh-plugin-chatgpt-siwc/issues"
+    "url": "https://github.com/mdo730/dsh-plugin-chatgpt-parukamun/issues"
   },
   "license": "MIT"
 }

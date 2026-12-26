@@ -1,3 +1,4 @@
+import { Agent } from 'node:https'
 import WebSocket from 'ws'
 import { LlmError } from '@deepseek-ai/dsh-llm'
 import { classifyWireEvent } from '../events.js'
@@ -125,11 +126,32 @@ export function startHeartbeat(
   scheduleNext()
   return cleanup
 }
+type SocketAgentOptions = ConstructorParameters<typeof Agent>[0] & { proxyEnv: Record<string, string | undefined> }
+
+function proxyAgent(): Agent | undefined {
+  const env = process.env
+  const all = env.all_proxy || env.ALL_PROXY
+  const httpProxy = env.http_proxy || env.HTTP_PROXY || all
+  const httpsProxy = env.https_proxy || env.HTTPS_PROXY || env.http_proxy || env.HTTP_PROXY || all
+  if (!httpsProxy) return undefined
+  const noProxy = env.no_proxy || env.NO_PROXY
+  const proxyEnv = {
+    http_proxy: httpProxy,
+    HTTP_PROXY: httpProxy,
+    https_proxy: httpsProxy,
+    HTTPS_PROXY: httpsProxy,
+    no_proxy: noProxy,
+    NO_PROXY: noProxy,
+  }
+  return new Agent({ proxyEnv } as SocketAgentOptions)
+}
+
 export async function connectSocket(headers: Record<string, string>, signal?: AbortSignal): Promise<WebSocket> {
   signal?.throwIfAborted()
+  const agent = proxyAgent()
   return new Promise((resolve, reject) => {
     const socket = new WebSocket('wss://api.openai.com/v1/responses', {
-      headers, handshakeTimeout: 15_000, maxPayload: 8 * 1024 * 1024, followRedirects: false,
+      headers, ...(agent ? { agent } : {}), handshakeTimeout: 15_000, maxPayload: 8 * 1024 * 1024, followRedirects: false,
     })
     let cause: DisconnectCause | undefined
     const cleanup = () => {

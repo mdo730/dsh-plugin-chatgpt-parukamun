@@ -15,7 +15,7 @@
 在 DSH 插件管理页面输入 npm 包名，安装并启用：
 
 ```text
-dsh-plugin-chatgpt-siwc
+dsh-plugin-chatgpt-parukamun
 ```
 
 1. 打开插件设置，点击 **Continue with ChatGPT**，在浏览器完成登录和授权。
@@ -85,7 +85,7 @@ npm pack
 
 - [隐私与数据存储](PRIVACY.md)
 - [构建与发布流程](RELEASING.md)
-- [项目源码](https://github.com/Fanch-hui/dsh-plugin-chatgpt-siwc)
+- [项目源码](https://github.com/mdo730/dsh-plugin-chatgpt-parukamun)
 - [官方 SIWC 文档](https://developers.openai.com/siwc/token-sharing-open-source/sign-in)
 
 本项目为独立 DSH 插件。ChatGPT、OpenAI 和 DeepSeek 为各自所有者的名称。
